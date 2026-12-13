@@ -510,69 +510,69 @@ Create the following methods:
 
 ---"""
 
-# class Restaurant:
-#     def menu(self, item):
-#         food = {
-#             "pizza": 200,
-#             "burger": 120,
-#             "biryani": 180,
-#             "fries": 80,
-#             "sandwich": 100
-#         }
-#
-#         return food.get(item, 0)
-#
-#
-# class FoodCourt(Restaurant):
-#
-#     def display_menu(self):
-#         print("\n----- MENU -----")
-#         print("Pizza    - ₹200")
-#         print("Burger   - ₹120")
-#         print("Biryani  - ₹180")
-#         print("Fries    - ₹80")
-#         print("Sandwich - ₹100")
-#
-#     def order(self):
-#         self.total = 0
-#
-#         while True:
-#             item = input("\nEnter food item: ").lower()
-#
-#             price = self.menu(item)
-#
-#             if price == 0:
-#                 print("Item not available!")
-#             else:
-#                 self.total += price
-#                 print(item, "added - ₹", price)
-#
-#             choice = input("Do you want to order more? (yes/no): ").lower()
-#
-#             if choice != "yes":
-#                 break
-#
-#         self.billing()
-#
-#     def billing(self):
-#         packing_charge = 20
-#         final_bill = self.total + packing_charge
-#
-#         print("\n----- BILL -----")
-#         print("Food Total    : ₹", self.total)
-#         print("Packing Charge: ₹", packing_charge)
-#         print("Total Bill    : ₹", final_bill)
-#
-#
-# class Customer(FoodCourt):
-#     pass
-#
-#
-# customer = Customer()
-#
-# customer.display_menu()
-#
-# customer.order()
+class Restaurant:
+    def menu(self, item):
+        food = {
+            "pizza": 200,
+            "burger": 120,
+            "biryani": 180,
+            "fries": 80,
+            "sandwich": 100
+        }
+
+        return food.get(item, 0)
+
+
+class FoodCourt(Restaurant):
+
+    def display_menu(self):
+        print("\n----- MENU -----")
+        print("Pizza    - ₹200")
+        print("Burger   - ₹120")
+        print("Biryani  - ₹180")
+        print("Fries    - ₹80")
+        print("Sandwich - ₹100")
+
+    def order(self):
+        self.total = 0
+
+        while True:
+            item = input("\nEnter food item: ").lower()
+
+            price = self.menu(item)
+
+            if price == 0:
+                print("Item not available!")
+            else:
+                self.total += price
+                print(item, "added - ₹", price)
+
+            choice = input("Do you want to order more? (yes/no): ").lower()
+
+            if choice != "yes":
+                break
+
+        self.billing()
+
+    def billing(self):
+        packing_charge = 20
+        final_bill = self.total + packing_charge
+
+        print("\n----- BILL -----")
+        print("Food Total    : ₹", self.total)
+        print("Packing Charge: ₹", packing_charge)
+        print("Total Bill    : ₹", final_bill)
+
+
+class Customer(FoodCourt):
+    pass
+
+
+customer = Customer()
+
+customer.display_menu()
+
+customer.order()
 
 """ 5. Movie Ticket Booking System Using Multilevel Inheritance
 
@@ -738,7 +738,7 @@ Create the following methods:
 ---"""
 # class Cab:
 #     def bike_fare(self, km):
-#         return km * 10
+#         return km * 10  #1km=10 rupees
 #
 #     def auto_fare(self, km):
 #         return km * 15

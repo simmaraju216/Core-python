@@ -1,27 +1,32 @@
-# class student:
-#     def __init__(self,name,age,clg):
-#         self.name=name
-#         self.age=age
-#         self.clg=clg
-#     def __str__(self):      # for direct representation of object
-#         return f"My name is {self.name},age is {self.age},my clg name is {self.clg}." # to print description about object
-#     def __repr__(self):     # for direct and indirect representation of object
-#         return f'{self.name}'
-# s1=student('ayaz',21,'SR')
-# s2=student('priya',20,'MRU')
-# print(s1)
-# print(s2)
-# l=[s1,s2]
-# print(l)
-# print(*l)
+class student:
+    def __init__(self,name,age,clg):
+        self.name=name
+        self.age=age
+        self.clg=clg
+    def __add__(self, other):
+        return self.name+other.name
+    def __str__(self):      # for direct representation of object
+        return f"My name is {self.name},age is {self.age},my clg name is {self.clg}." # to print description about object
+    def __repr__(self):     # for direct and indirect representation of object
+        return f'{self.name}'
+s1=student('ayaz',21,'SR')
+s2=student('priya',20,'MRU')
+print(s1)
+print(s2)
+obj=s1+s2
+print(obj)
+l=[s1,s2]
+print(l)
+print(*l)
+# #
 #
-#
-# """# Singleton class -> Even if we create multiple objects,
-# # it returns the same object (same memory address).
-#
-# Singleton Class: A class that allows only one object to be created. Whenever multiple objects are created,
-# the same object instance is returned. This is commonly implemented by overriding the __new__() method.
-# """
+""""""
+"""# Singleton class -> Even if we create multiple objects,
+# it returns the same object (same memory address).
+
+Singleton Class: A class that allows only one object to be created. Whenever multiple objects are created,
+the same object instance is returned. This is commonly implemented by overriding the __new__() method.
+"""
 # class A:
 #     x = None
 #
@@ -108,13 +113,13 @@
 # Magic Method: _mul_()
 # """
 #
-class ShoppingCart:
-    def __init__(self,price):
-        self.price=price
-    def __mul__(self, other):
-        return self.price*other
-cart = ShoppingCart(2500)
-print(cart*3)
+# class ShoppingCart:
+#     def __init__(self,price):
+#         self.price=price
+#     def __mul__(self, other):
+#         return self.price*other
+# cart = ShoppingCart(2500)
+# print(cart*3)
 
 #
 # 4. Create a class called Bill with an attribute amount.
@@ -156,16 +161,16 @@ print(cart*3)
 #
 # """
 
-class Student:
-    def __init__(self,name,marks):
-        self.name=name
-        self.marks=marks
-    def __gt__(self, other):
-        return self.marks>other.marks
-
-student1 = Student("Anil", 85)
-student2 = Student("Ravi", 72)
-print(student1 > student2)
+# class Student:
+#     def __init__(self,name,marks):
+#         self.name=name
+#         self.marks=marks
+#     def __gt__(self, other):
+#         return self.marks>other.marks
+#
+# student1 = Student("Anil", 85)
+# student2 = Student("Ravi", 72)
+# print(student1 > student2)
 #
 """8. Create a class called Inventory with an attribute quantity. Change the += operator so that the supplied quantity is added directly to the existing object.
 
@@ -179,17 +184,17 @@ Expected Output:
 Operator to change: +=
 Magic Method: _iadd_()"""
 
-class Inventory:
-    def __init__(self,quantity):
-        self.quantity=quantity
-
-    def __iadd__(self, value):
-        self.quantity += value
-        return self
-
-stock = Inventory(50)
-stock += 20
-print(stock.quantity)
+# class Inventory:
+#     def __init__(self,quantity):
+#         self.quantity=quantity
+#
+#     def __iadd__(self, value):
+#         self.quantity += value
+#         return self
+#
+# stock = Inventory(50)
+# stock += 20
+# print(stock.quantity)
 
 
 """9. Create a class called Permission with an attribute containing a set of permission names. Change the | operator so that combining two Permission objects returns all unique permissions from both objects.
@@ -206,16 +211,17 @@ Operator to change: |
 Magic Method: _or_()
 """
 
-class Permission:
-    def __init__(self,names):
-        self.names=names
+# class Permission:
+#     def __init__(self,names):
+#         self.names=names
+#
+#     def __or__(self, other):
+#         return self.names|other.names
+#
+# p1 = Permission({"read", "write"})
+# p2 = Permission({"write", "delete"})
+# print(p1|p2)
 
-    def __or__(self, other):
-        return self.names|other.names
-
-p1 = Permission({"read", "write"})
-p2 = Permission({"write", "delete"})
-print(p1|p2)
 
 
 

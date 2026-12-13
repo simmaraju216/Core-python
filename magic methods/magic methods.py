@@ -73,29 +73,29 @@
 ____________extre magic methods___________
 """
 class Student:
-    def _init_(self, name, age):
+    def __init__(self, name, age):
         self.name = name
         self.age = age
         self.data={}
-    def _eq_(self, other):
+    def __eq__(self, other):
         return self.name == other.name
-    def _hash_(self):
+    def __hash__(self):
         return hash(self.name)
-    def _getitem_(self, item):
+    def __getitem__(self, item):
         return self.data[item]
-    def _setitem_(self, key, value):
+    def __setitem__(self, key, value):
         self.data[key] = value
 
-    def _getattribute_(self, item):
+    def __getattribute__(self, item):
         print(f"getting attribute {item}")
-        return super()._getattribute_(item)
-    def _getattr_(self, item):
+        # return super().__getattribute__(item)
+    def __getattr__(self, item):
         print(f"getting attribute using attr {item}")
         return "testing with something"
 
 s1=Student('John', 25)
 s2=Student('John', 28)
-print(s1.x)
+# print(s1.name==s2.name)
 
 
 
@@ -106,15 +106,15 @@ print(s1.x)
 # print(s1.age)
 # del s1['name']
 # print(s1.name)
-
+#
 # s1['name']="John"
 # print(s1["name"])
 
-#
+
 # print(s1==s2)
-# #
-# print(hash(s1))
-# print(hash(s2))
+#
+print(hash(s1))
+print(hash(s2))
 
 
 
@@ -123,11 +123,11 @@ print(s1.x)
 l=[]
 
 class Product:
-    def _init_(self, name, price):
+    def __init__(self, name, price):
         self.name = name
         self.price = price
 
-    def _contains_(self, item):
+    def __contains__(self, item):
         return self in item
 
 

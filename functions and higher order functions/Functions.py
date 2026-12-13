@@ -129,17 +129,3 @@ def double(x):
     return x * 2
 result = list(map(double, numbers))
 print(result)
-
-
-
-
-
-
-
-
-
-
-
-
-
-

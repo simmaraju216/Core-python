@@ -1,0 +1,1 @@
+Secure file with 600 permission

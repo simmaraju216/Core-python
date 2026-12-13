@@ -14,17 +14,17 @@ great(10,20)
 #syntax:
 #map(functional reference,iterative value)
 #without map function
-l=[I,O,L,U]
-m=[]
-for i in range(len(l)):
-   k=ord(l[i])
-   m.append(k)
-print(m)
-
-#with map
-#To convert charectors to it's ascii vals
-l=[a,s,d,f,g]
-m=list(map(ord,l))
+# l=[I,O,L,U]
+# m=[]
+# for i in range(len(l)):
+#    k=ord(l[i])
+#    m.append(k)
+# print(m)
+#
+# #with map
+# #To convert charectors to it's ascii vals
+# l=[a,s,d,f,g]
+# m=list(map(ord,l))
 # lambdafun + map function
 l=[1,2,3,4,5]
 m=list(map(lambda x:x**3,l))
@@ -92,6 +92,8 @@ print(m)
 l=[1,7,6,3,8,9,11,10]
 m=reduce(lambda x,y:x if x>y else y,l)
 print(m)
+
+print("--------------------------------")
 from functools import reduce
 c=[0,22,31,35,23]
 m=list(map(lambda x:(x*9/5)+32,c))
@@ -100,6 +102,18 @@ k=list(filter(lambda x:x%3==0,m))
 print(k)
 l=reduce(lambda x,y:x+y,k,'@')
 print(l)
+print("--------------------------------")
+"""
+single pipe line
+"""
+from functools import reduce
+
+c = [0, 22, 31, 35, 23]
+
+result = reduce(lambda x, y: x + y, filter(lambda x: x % 3 == 0, map(lambda x: (x * 9/5) + 32, c)), '@')
+
+print(result)
+print("----------------sorted----------------")
 l=[23,21,28,44,46]
 a=sorted(l,key=lambda x:x%2,reverse=True)
 print(a)

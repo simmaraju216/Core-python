@@ -147,10 +147,11 @@ class EvenNumbers:
     def __iter__(self):
         return self
     def __next__(self):
-        while( self.start<self.count):
+        while(self.count>0):
             v=self.start
             self.start+=1
             if v%2==0:
+                self.count -= 1
                 return v
         raise StopIteration
 even=EvenNumbers(1,20)

@@ -40,8 +40,10 @@ But sometimes we want an inner function to keep using those variables later.
 # which returns whatever is inside the cell
 # """
 #
-# """Decorators
-# Decorators in Python are built using closures."""
+# """
+# Decorators
+# Decorators in Python are built using closures.
+# """
 # def decorato(func):
 #     a = 10
 #     b = 20

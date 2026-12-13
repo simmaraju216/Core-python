@@ -3,34 +3,32 @@
 #         x(*args,**kwargs)
 #         print('hello')
 #     return inner
-# # @fun
-# # def fun3():
-# #     print('hii')
-# # fun3()
+# @fun
+# def fun3():
+#     print('hii')
+# fun3()
 # @fun
 # def fun2(y):
 #     print(y+5)
 # fun2(10)
-
-# import functools
-
-
-def dec(func):
-    print('fun called')
-    def inner():
-        print('starting fun')
-        print(f'func:{func.__name__}')
-        func()
-        print('ending fun')
-    return inner
-@dec
-def greet():
-    print('hello')
-greet()
-print(f'greet:{greet.__name__}')
-
-
-
+#
+# # import functools
+# def dec(func):
+#     print('fun called')
+#     def inner():
+#         print('starting fun')
+#         print(f'func:{func.__name__}')
+#         func()
+#         print('ending fun')
+#     return inner
+# @dec
+# def greet():
+#     print('hello')
+# greet()
+# print(f'greet:{greet.__name__}')
+#
+#
+#
 # def login(func):
 #     us={'teju':'123','ram':'234','jam':'789'}
 #     def inner():
@@ -107,7 +105,7 @@ print(f'greet:{greet.__name__}')
 # print(fun.__doc__)
 # print(print.__doc__)
 """________________________________________"""
-import functools
+# import functools
 # def valid(func):
 #     @functools.wraps(func)
 #     def inner(a,b):
@@ -125,7 +123,7 @@ import functools
 # print(fun.__name__)
 # print(fun.__annotations__)
 # print(fun.__doc__)
-# """_______________________________________________"""
+"""_______________________________________________"""
 # def my_decorator(func):
 #     def wrapper(*args, **kwargs):
 #         print("Function is being called")
@@ -151,9 +149,9 @@ import functools
 #     print("Hello")
 #
 # greet()
+# print(greet.__name__)
 # """___________________________________________________"""
 # import functools
-#
 #
 # def prefix_log(prefix, separator=' | '):
 #     def decorator(func):
@@ -176,28 +174,28 @@ import functools
 #
 # get_status()
 # get_error()
-
-# """_________________________________________________"""
-# def logger(func):
-#     def wrapper():
-#         print("Logger: Before function")
-#         func()
-#         print("Logger: After function")
-#     return wrapper
 #
-# def repeat(n):
-#     def decorator(func):
-#         def wrapper():
-#             for i in range(1,n+1):
-#                 print(f"Repeat {i}")
-#                 func()
-#         return wrapper
-#     return decorator
-# @repeat(3)
-# @logger
-# def greet():
-#     print("Hello")
-# greet()
+# # """_________________________________________________"""
+def logger(func):
+    def wrapper():
+        print("Logger: Before function")
+        func()
+        print("Logger: After function")
+    return wrapper
+
+def repeat(n):
+    def decorator(func):
+        def wrapper():
+            for i in range(1,n+1):
+                print(f"Repeat {i}")
+                func()
+        return wrapper
+    return decorator
+@repeat(3)
+@logger
+def greet():
+    print("Hello")
+greet()
 """_______________________________________"""
 # def count_calls(n):
 #     def dec(func):

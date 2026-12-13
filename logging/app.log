@@ -1,0 +1,11 @@
+2026-10-20 19:00:47,907 - ERROR - An error occurred
+Traceback (most recent call last):
+  File "C:\Users\simma\PycharmProjects\PythonProject\logging\logging_concept.py", line 71, in <module>
+    result = 10 / 0
+             ~~~^~~
+ZeroDivisionError: division by zero
+2026-10-20 19:00:47,910 - INFO - Login successful
+2026-10-20 19:00:47,910 - WARNING - Login failed
+2026-10-21 20:17:18,977 - Raju - DEBUG - Debug details
+2026-10-21 20:17:18,977 - Raju - INFO - Application started
+2026-10-21 20:17:18,977 - Raju - ERROR - Database connection failed

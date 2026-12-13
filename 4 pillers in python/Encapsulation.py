@@ -78,7 +78,7 @@ class A:
 a = A()
 
 # print(a.__x)
-""" it gives error because variable __x is private variabe so we an access "obj.currentclassname.variable" 
+""" it gives error because variable __x is private variabe so we an access "obj._currentclassname__variable" 
     print(a.__x)
           ^^^^^
 AttributeError: 'A' object has no attribute '__x'
